@@ -48,7 +48,15 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  if(!['install','remove'].includes(process.argv[2]))throw Error('Expected install or remove')
  if(fs.lstatSync(config).isSymbolicLink())throw Error('Linked configuration unsupported')
  const input=fs.readFileSync(config,'utf8')
- if(fs.existsSync(save)!==remove)throw Error(remove?'No saved Prism settings':'Already installed. Uninstall before reinstalling.')
+ const installed=fs.existsSync(save)
+ if(remove&&!installed)throw Error('No saved Prism settings')
+ if(!remove&&installed){
+  if(apply(input).text!==input)throw Error('Appearance settings changed. Original backup retained. No settings overwritten.')
+  console.log('Prism colors already match the file. No settings changed.')
+  console.log('This only checks config.toml. It cannot verify that ChatGPT renders these colors.')
+  console.log('No dashboard, custom layout or animation is installed by this package.')
+  process.exit(0)
+ }
  const result=remove?{text:restore(input,JSON.parse(fs.readFileSync(save,'utf8')))}:apply(input)
  const temp=config+'.prism-'+process.pid
  fs.writeFileSync(temp,result.text,{flag:'wx',mode:0o600})
@@ -63,6 +71,6 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   throw error
  }
  if(remove)fs.unlinkSync(save)
- console.log(remove?'Previous appearance restored.':'Prism colors applied to your primary Codex configuration.')
+ console.log(remove?'Previous appearance restored.':'Prism palette saved to config.toml. ChatGPT rendering has not been verified.')
  console.log('Quit and reopen Codex normally when ready.')
 }
