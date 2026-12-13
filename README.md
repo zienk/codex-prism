@@ -1,3 +1,5 @@
+> **Codex Prism for Windows** · Independent fork modified 2026-12-13. [Download preview](https://github.com/zienk/codex-prism/releases/tag/v0.1.0-preview.1) · [Read installation and security notes](CODEX-PRISM.md). The instructions below are upstream Antigravity documentation only.
+
 <div align="center">
 
 <img src="assets/logo.svg" width="96" height="96" alt="Obsidian Prism Logo" />

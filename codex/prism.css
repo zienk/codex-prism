@@ -1,0 +1,60 @@
+html[data-prism] {
+ --pr-ink:light-dark(#202942,#e7efff);
+ --pr-accent:light-dark(#026c80,#88eef6);
+ --pr-panel:light-dark(#f7faffad,#171e35b8);
+ --pr-base:light-dark(#edf3fc,#0c0f1c);
+ --pr-solid:light-dark(#fbfdff,#171b2e);
+ --pr-line:light-dark(#576c952e,#b6dafa2b);
+ --pr-violet:light-dark(#6048aa,#c4aaff);
+ --pr-glow:light-dark(#4689ba26,#74dfff1c);
+ --pr-edge:inset 0 1px 0 light-dark(#ffffffef,#e3f5ff33),inset 0 0 0 1px var(--pr-line);
+ --pr-glass:var(--pr-edge),0 12px 38px #0308251a;
+ scrollbar-color:var(--pr-line) transparent;
+}
+html[data-prism].dark,html[data-prism]:has(body.dark){color-scheme:dark}
+html[data-prism].light,html[data-prism]:has(body.light){color-scheme:light}
+@media(prefers-color-scheme:dark){html[data-prism]:not(.light){color-scheme:dark}}
+html[data-prism] body{background:var(--pr-base)!important;color:var(--pr-ink);font-family:"Segoe UI Variable",system-ui,sans-serif}
+html[data-prism] :is(#root,[data-app-shell-surface-backing],.thread-scroll-container,[data-rail-home-surface]){background-color:transparent!important}
+html[data-prism] :is(main,[data-app-shell-main-surface],.main-surface){background:var(--pr-base)!important;color:var(--pr-ink)}
+html[data-prism][data-prism-aurora] :is(body,main,[data-app-shell-main-surface],.main-surface){
+ background:radial-gradient(ellipse 60% 45% at 96% 0%,#31d9de35,transparent 95%),radial-gradient(ellipse 57% 52% at 3% 8%,#8961fa38,transparent),radial-gradient(ellipse 66% 44% at 75% 110%,#696aff35,transparent),var(--pr-base)!important;
+ background-size:118% 120%!important;
+}
+html[data-prism][data-prism-motion][data-prism-aurora] main{animation:prSky 23s ease-in-out infinite alternate}
+@keyframes prSky{to{background-position:100% 85%,40% 45%,70% 100%}}
+html[data-prism] :is(aside.app-shell-left-panel,aside:has([role=listitem]),nav[data-app-navigation-rail]){
+ background:linear-gradient(160deg,#9173f21c,transparent 60%,#56e6f512),var(--pr-panel)!important;
+ backdrop-filter:blur(22px) saturate(1.25);box-shadow:inset -1px 0 var(--pr-line);color:var(--pr-ink)
+}
+html[data-prism] :is(aside [role=listitem],aside a,aside button){border-radius:11px!important}
+html[data-prism] aside :is([aria-current=page],[aria-selected=true],[data-active=true],[role=listitem]:hover){
+ background:linear-gradient(95deg,var(--pr-glow),#a17cff17)!important;box-shadow:inset 2px 0 var(--pr-accent),var(--pr-edge)
+}
+html[data-prism] :is(header[data-app-shell-titlebar],.app-header-tint,[data-app-shell-header-edge-scroll]){background:var(--pr-panel)!important;backdrop-filter:blur(19px);box-shadow:inset 0 -1px var(--pr-line)}
+html[data-prism] :is([data-message-author-role=user],[data-local-conversation-user-anchor]) :is(.whitespace-pre-wrap,[data-message-content]){
+ background:linear-gradient(125deg,#8495ff20,#3fe9f51a),var(--pr-panel)!important;border-radius:18px 18px 5px 18px;box-shadow:var(--pr-edge);padding:10px 15px
+}
+html[data-prism] :is([data-message-author-role=assistant],[data-local-conversation-final-assistant],.markdown){color:var(--pr-ink);line-height:1.65}
+html[data-prism] :is(main h1,main h2,.markdown h3){letter-spacing:-.025em;font-weight:620}
+html[data-prism] .markdown a{color:var(--pr-accent)}
+html[data-prism] :is(main pre,[data-markdown-copy=code-block],[data-testid*=tool-call],[data-testid*=tool-result],main details){
+ background:var(--pr-panel)!important;box-shadow:var(--pr-edge);border-radius:13px!important
+}
+html[data-prism] main pre{border-left:2px solid var(--pr-violet);padding:14px}
+html[data-prism] :is(.composer-surface-chrome,[data-composer-surface-variant],[data-codex-composer-root] form,form:has(#prompt-textarea)){
+ background:linear-gradient(122deg,#ac9aff17,transparent 50%,#72ffff0e),var(--pr-panel)!important;
+ border-radius:23px!important;box-shadow:var(--pr-glass)!important;backdrop-filter:blur(24px) saturate(1.3);
+ border:1px solid var(--pr-line)!important
+}
+html[data-prism] :is(.composer-surface-chrome,[data-composer-surface-variant],[data-codex-composer-root] form,form:has(#prompt-textarea)):focus-within{
+ border-color:var(--pr-accent)!important;box-shadow:0 0 24px var(--pr-glow),var(--pr-glass)!important
+}
+html[data-prism] :is(.ProseMirror,#prompt-textarea){caret-color:var(--pr-accent);color:var(--pr-ink)}
+html[data-prism] :is(button,[role=button]):enabled:hover{box-shadow:var(--pr-edge);background-color:var(--pr-glow)}
+html[data-prism] :is([data-testid=send-button],[data-codex-composer-root] button[type=submit]):enabled{background:linear-gradient(130deg,#affaf5,#ac9cfe)!important;color:#151936!important;border-radius:50%}
+html[data-prism] :is([role=dialog],[role=menu],[role=listbox],[role=tooltip],dialog){background:var(--pr-solid)!important;color:var(--pr-ink);border-radius:16px!important;box-shadow:var(--pr-glass),0 18px 68px #080b2840!important}
+html[data-prism][data-prism-motion] :is(button,aside a,[role=menuitem]){transition:scale .4s var(--pr-spring),background-color .2s,box-shadow .25s}
+html[data-prism][data-prism-motion] button:enabled:active{scale:.94}
+html[data-prism][data-prism-motion] :is([role=menu],[role=dialog],[data-local-conversation-final-assistant]>.markdown,.markdown>p:last-child){animation:prEnter .38s var(--pr-spring)}
+@keyframes prEnter{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0 0}}
