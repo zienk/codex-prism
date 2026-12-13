@@ -20,7 +20,7 @@ for(let i=0;i<60;i++){
  if(!existsSync(file))continue
  const p=Number(readFileSync(file,'utf8').split('\n')[0])
  if(!Number.isInteger(p)||p<1024||p>65535)continue
- if(ps('Get-NetTCPConnection -State Listen -LocalPort '+p+' -ErrorAction SilentlyContinue | ForEach-Object { "$($_.LocalAddress)/$($_.OwningProcess)" }')==='127.0.0.1/'+child.pid){port=p;break}
+ if(ps('Get-NetTCPConnection -State Listen -LocalPort '+p+' -ErrorAction SilentlyContinue | ForEach-Object { "$($_.LocalAddress)/$($_.OwningProcess)" }; exit 0')==='127.0.0.1/'+child.pid){port=p;break}
 }
 if(!port)throw Error('No verified local Codex renderer. Close the Prism window.')
 const payload='(()=>{const window=globalThis, module=undefined;\n'+read('../motion-engine.js')+';\n'+read('../vial-core.js')+';\nreturn ('+read('ui.js')+')('+JSON.stringify(read('prism.css'))+','+level.toString()+')})()'

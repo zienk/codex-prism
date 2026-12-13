@@ -1,4 +1,4 @@
-> **Codex Prism for Windows** · Independent fork modified 2026-12-13. [Download preview](https://github.com/zienk/codex-prism/releases/tag/v0.1.0-preview.1) · [Read installation and security notes](CODEX-PRISM.md). The instructions below are upstream Antigravity documentation only.
+> **Codex Prism Native for Windows** · Independent fork modified 2026-12-13. [Download native theme](https://github.com/zienk/codex-prism/releases/tag/native-v0.2.0) · [Setup and limitations](CODEX-PRISM.md). Colors and fonts only. Below is upstream Antigravity documentation.
 
 # Obsidian Prism — English Documentation Moved
 

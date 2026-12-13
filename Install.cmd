@@ -1,4 +1,6 @@
 @echo off
 cd /d "%~dp0"
-powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $path=Join-Path ([Environment]::GetFolderPath('Programs')) 'Codex Prism Preview.lnk'; $s=(New-Object -ComObject WScript.Shell).CreateShortcut($path); $s.TargetPath=(Resolve-Path Start-Prism.cmd).Path; $s.WorkingDirectory=(Get-Location).Path; $s.Description='Codex Prism - independent preview, separate profile, local debugging enabled'; $s.Save(); Write-Host 'Start menu shortcut created. Keep this folder in place.'"
+echo Codex Prism - native colors and fonts for your existing Codex profile
+powershell.exe -NoProfile -Command "$ErrorActionPreference='Stop'; $app=(Get-AppxPackage OpenAI.Codex).InstallLocation; if(!$app){throw 'Install Codex Desktop for Windows first.'}; $node=Join-Path $app 'app/resources/cua_node/bin/node.exe'; if(!(Test-Path $node)){$node=(Get-Command node.exe).Source}; & $node ./codex/native.mjs install; exit $LASTEXITCODE"
+if errorlevel 1 (pause & exit /b 1)
 pause
